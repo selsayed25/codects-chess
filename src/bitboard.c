@@ -19,23 +19,19 @@ int get_bit(uint64_t board, int square)
 
 void print_bitboard(uint64_t board)
 {
-    int counter = 63;
+    for (int rank = 7; rank >= 0; rank--) {
+        for (int file = 0; file < 8; file++) {
+            int square = rank * 8 + file;
 
-    while (counter >= 0) {
-        int bit = get_bit(board, counter);
+            if (get_bit(board, square) == 1) {
+                printf("1");
+            }
 
-        if (bit == 1) {
-            printf("%d", bit);
+            else {
+                printf(".");
+            }
         }
 
-        else {
-            printf(".");
-        }
-
-        if (counter % 8 == 0) {
-            printf("\n");
-        }
-
-        counter--;
+        printf("\n");
     }
 }
