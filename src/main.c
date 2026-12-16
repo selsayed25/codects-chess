@@ -1,24 +1,17 @@
 #include <stdint.h>
 #include <stdio.h>
 #include "bitboard.h"
+#include "board.h"
 
 int main()
 {
-    uint64_t board = 0;
+    Board b;
 
-    set_bit(&board, 0);
-    set_bit(&board, 1);
-    set_bit(&board, 2);
-    set_bit(&board, 28);
+    init_board(&b);
 
-    print_bitboard(board);
+    set_start_position(&b);
 
-    // printf("Bit 4: %d\n", get_bit(board, 4));
-    // printf("Bit 3: %d\n", get_bit(board, 3));
-//
-//     clear_bit(&board, 4);
-//
-//     printf("Bit 4 after clearing: %d\n", get_bit(board, 4));
+    print_bitboard(&b);
 
     return 0;
 }

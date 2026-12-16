@@ -8,5 +8,6 @@ typedef struct {
 } Board;
 
 void init_board(Board *board);
+void set_start_position(Board *board);
 
 #endif

@@ -9,3 +9,70 @@ void init_board(Board *board)
         board->pieces[i] = 0;
     }
 }
+
+void set_start_position(Board *board)
+{
+    init_board(board);
+
+    // white pawns
+    for (int i = 8; i < 16; i++) {
+        set_bit(&board->pieces[0], i);
+    }
+
+    // black pawns
+    for (int i = 48; i < 56; i++) {
+        set_bit(&board->pieces[6], i);
+    }
+
+    /* white back rank */
+
+    // rook a1
+    set_bit(&board->pieces[3], 0);
+
+    // knight b1
+    set_bit(&board->pieces[1], 1);
+
+    // bishop c1
+    set_bit(&board->pieces[2], 2);
+
+    // queen d1
+    set_bit(&board->pieces[4], 3);
+
+    // king e1
+    set_bit(&board->pieces[5], 4);
+
+    // bishop f1
+    set_bit(&board->pieces[2], 5);
+
+    // knight g1
+    set_bit(&board->pieces[1], 6);
+
+    // rook h1
+    set_bit(&board->pieces[3], 7);
+
+    /* black back rank */
+
+    // rook a8
+    set_bit(&board->pieces[9], 56);
+
+    // knight b8
+    set_bit(&board->pieces[7], 57);
+
+    // bishop c8
+    set_bit(&board->pieces[8], 58);
+
+    // queen d8
+    set_bit(&board->pieces[10], 59);
+
+    // king e8
+    set_bit(&board->pieces[11], 60);
+
+    // bishop f8
+    set_bit(&board->pieces[8], 61);
+
+    // knight g8
+    set_bit(&board->pieces[7], 62);
+
+    // rook h8
+    set_bit(&board->pieces[9], 63);
+}
