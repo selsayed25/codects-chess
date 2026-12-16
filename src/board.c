@@ -9,6 +9,8 @@ void init_board(Board *board)
     for (int i = 0; i < 12; i++) {
         board->pieces[i] = 0;
     }
+
+    board->side = WHITE;
 }
 
 void set_start_position(Board *board)
@@ -104,9 +106,12 @@ void print_board(const Board *board)
     }
 
     printf("\n  a b c d e f g h\n");
+
+    const char *side_names[] = { "white", "black" };
+    printf("\nSide to move: %s\n", side_names[board->side]);
 }
 
-uint64_t get_occupancy(const Board *board, int color)
+uint64_t get_occupancy(const Board *board, Color color)
 {
     uint64_t occupancy = 0;
     int start = color * 6;
