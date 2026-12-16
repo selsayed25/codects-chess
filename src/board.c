@@ -76,3 +76,31 @@ void set_start_position(Board *board)
     // rook h8
     set_bit(&board->pieces[9], 63);
 }
+
+void print_board(const Board *board)
+{
+    const char *symbols = "PNBRQKpnbrqk";
+
+    for (int rank = 7; rank >= 0; rank--) {
+        printf("%d ", rank + 1);
+
+        for (int file = 0; file < 8; file++) {
+            int square = rank * 8 + file;
+
+            char c = '.';
+
+            for (int piece = 0; piece < 12; piece++) {
+                if (get_bit(board->pieces[piece], square)) {
+                    c = symbols[piece];
+                    break;
+                }
+            }
+
+            printf("%c ", c);
+        }
+
+        printf("\n");
+    }
+
+    printf("\n  a b c d e f g h\n");
+}

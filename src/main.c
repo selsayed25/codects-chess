@@ -11,7 +11,7 @@ int main()
 
     set_start_position(&b);
 
-    print_bitboard(&b);
+    print_board(&b);
 
     return 0;
 }
