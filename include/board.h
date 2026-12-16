@@ -10,5 +10,6 @@ typedef struct {
 void init_board(Board *board);
 void set_start_position(Board *board);
 void print_board(const Board *board);
+uint64_t get_occupancy(const Board *board, int color);
 
 #endif

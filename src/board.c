@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdint.h>
 #include "board.h"
 #include "bitboard.h"
 
@@ -103,4 +104,16 @@ void print_board(const Board *board)
     }
 
     printf("\n  a b c d e f g h\n");
+}
+
+uint64_t get_occupancy(const Board *board, int color)
+{
+    uint64_t occupancy = 0;
+    int start = color * 6;
+
+    for (int piece = start; piece < start + 6; piece++) {
+        occupancy |= (board->pieces[piece]);
+    }
+
+    return occupancy;
 }
