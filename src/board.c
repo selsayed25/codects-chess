@@ -11,6 +11,8 @@ void init_board(Board *board)
     }
 
     board->side = WHITE;
+    board->castling = 0;
+    board->en_passant = NO_SQUARE;
 }
 
 void set_start_position(Board *board)
@@ -78,6 +80,9 @@ void set_start_position(Board *board)
 
     // rook h8
     set_bit(&board->pieces[9], 63);
+
+    // both sides start with all four castling rights
+    board->castling = WHITE_KINGSIDE | WHITE_QUEENSIDE | BLACK_KINGSIDE | BLACK_QUEENSIDE;
 }
 
 void print_board(const Board *board)
@@ -109,6 +114,40 @@ void print_board(const Board *board)
 
     const char *side_names[] = { "white", "black" };
     printf("\nSide to move: %s\n", side_names[board->side]);
+
+    printf("Castling: ");
+
+    if (board->castling == 0) {
+        printf("-");
+    }
+
+    if (board->castling & WHITE_KINGSIDE) {
+        printf("K");
+    }
+
+    if (board->castling & WHITE_QUEENSIDE) {
+        printf("Q");
+    }
+
+    if (board->castling & BLACK_KINGSIDE) {
+        printf("k");
+    }
+
+    if (board->castling & BLACK_QUEENSIDE) {
+        printf("q");
+    }
+
+    printf("\n");
+
+    printf("En passant: ");
+
+    if (board->en_passant == NO_SQUARE) {
+        printf("-\n");
+    }
+
+    else {
+        printf("%c%d\n", 'a' + board->en_passant % 8, board->en_passant / 8 + 1);
+    }
 }
 
 uint64_t get_occupancy(const Board *board, Color color)
